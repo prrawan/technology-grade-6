@@ -1,0 +1,99 @@
+.guide-launch {
+  display: flex;
+  justify-content: center;
+  margin: .75rem 0 1.25rem;
+}
+.guide-launch[hidden] { display: none; }
+.guide-dialog {
+  --guide-ink: #172e3d;
+  --guide-teal: #12656a;
+  --guide-line: #a9c5bf;
+  --guide-gold: #ba853b;
+  --guide-sheet: url("brand-3d/palestinian-guides.webp");
+  width: min(690px, calc(100% - 1.5rem));
+  max-height: min(88vh, 740px);
+  max-height: min(88dvh, 740px);
+  overflow: auto;
+  color: var(--guide-ink);
+  background: radial-gradient(ellipse at top, #e3f3ec, #fffaf0 72%);
+  border: 1px solid var(--guide-line);
+  border-top: 4px solid var(--guide-gold);
+  border-radius: 24px;
+  box-shadow: 0 22px 80px #132b4160;
+  padding: clamp(.8rem, 3vw, 1.7rem);
+  text-align: center;
+  margin: auto;
+}
+.guide-dialog[open] { animation: guide-in .3s ease-out both; }
+.guide-dialog::backdrop { background: #142c43b8; backdrop-filter: blur(4px); }
+.guide-heading h2, .guide-message h2 { color: var(--guide-ink); margin: 0; font-size: clamp(1.55rem, 4.5vw, 2.45rem); }
+.guide-kicker { color: var(--guide-teal); font-weight: 700; margin: .1rem 0 .35rem; }
+.guide-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, 1rem); margin: 1rem 0 .35rem; }
+.guide-option {
+  background: radial-gradient(ellipse at 50% 75%, #f7f6e7, #d9ede5);
+  min-width: 0;
+  color: var(--guide-ink);
+  border: 1px solid var(--guide-line);
+  border-radius: 17px;
+  padding: .4rem .35rem;
+  font: inherit;
+  font-size: 1.18rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  box-shadow: 0 3px 0 #afc9bd;
+  transition: background .2s, box-shadow .2s, border-color .2s;
+}
+.guide-option:hover, .guide-option:focus-visible { border-color: var(--guide-gold); box-shadow: 0 3px 0 #c49a56; background: #fff2d9; }
+.guide-figure, .guide-body, .guide-hand { background-image: var(--guide-sheet); background-size: 200% 100%; background-repeat: no-repeat; background-position: var(--guide-side) center; }
+.guide-figure { position: relative; aspect-ratio: 3 / 4; display: block; }
+.guide-option .guide-figure { width: min(100%, clamp(116px, 22vw, 222px)); transition: transform .22s ease-out; }
+.guide-option:hover .guide-figure { transform: translateY(-4px); }
+.guide-lin {
+  --guide-side: left;
+  --guide-arm: polygon(0 0,31% 0,31% 23%,27% 24%,20% 29.2%,0 30%);
+  --guide-base: polygon(31% 0,100% 0,100% 100%,0 100%,0 28.3%,19.7% 28.1%,26.8% 23.7%,31% 22.7%);
+  --guide-pivot: 22.5% 26.6%;
+}
+.guide-yazan {
+  --guide-side: right;
+  --guide-arm: polygon(70% 0,100% 0,100% 32%,81.3% 30.9%,73.6% 28.3%,70% 23%);
+  --guide-base: polygon(0 0,70% 0,70% 23%,74.1% 27.6%,81% 29.7%,100% 30%,100% 100%,0 100%);
+  --guide-pivot: 78.5% 28.6%;
+}
+.guide-greeting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: clamp(.5rem, 3vw, 1.3rem); text-align: start; }
+#guide-portrait { width: min(100%, 240px); justify-self: center; background-image: none; filter: drop-shadow(0 8px 6px #1332382c); }
+.guide-dialog[open] #guide-portrait { animation: guide-arrive .68s cubic-bezier(.23,.74,.28,1.15) both; }
+.guide-body, .guide-hand { position: absolute; inset: 0; }
+.guide-body { clip-path: var(--guide-base); }
+.guide-hand { clip-path: var(--guide-arm); transform-origin: var(--guide-pivot); }
+.guide-dialog[open] .guide-hand { animation: guide-wave .65s .65s ease-in-out 2 both; }
+.guide-message { background: #fffcf5; border: 1px solid var(--guide-line); border-radius: 19px; padding: clamp(.8rem, 2.8vw, 1.3rem); }
+.guide-dialog[open] .guide-message { animation: guide-in .38s .2s ease-out both; }
+.guide-message p { margin: .55rem 0; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+.guide-link, .guide-primary, .guide-secondary { font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; padding: .35rem .7rem; }
+.guide-link { border: 0; color: #12656a; background: transparent; text-decoration: underline; text-underline-offset: .22em; }
+.guide-primary, .guide-secondary { border: 1px solid var(--guide-teal); border-radius: 12px; }
+.guide-primary { background: var(--guide-teal); color: white; box-shadow: 0 3px 0 #0d444b; }
+.guide-secondary { color: var(--guide-teal); background: #fffdf7; }
+.guide-audio-status { color: #475a5f; font-size: .88rem; }
+.guide-audio-status:empty { display: none; }
+.guide-dialog button:focus-visible, .guide-launch button:focus-visible { outline: 3px solid #8b5a1c; outline-offset: 3px; }
+.workshop.guide-arrival { animation: guide-in .55s ease-out both; }
+@keyframes guide-in { from { opacity: .2; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes guide-arrive { from { opacity: 0; transform: translate(25px, 21px) scale(.88); } 72% { opacity: 1; transform: translate(-2px,-4px) scale(1.02); } to { opacity: 1; transform: none; } }
+@keyframes guide-wave { 0%,100% { transform: rotate(0); } 28% { transform: rotate(8deg); } 66% { transform: rotate(-8deg); } }
+@media (max-width: 530px) {
+  .guide-option .guide-figure { width: min(100%, clamp(105px, 34vw, 160px)); }
+  .guide-greeting { grid-template-columns: 1fr; text-align: center; }
+  #guide-portrait { width: min(42vw, 172px); }
+  .guide-actions { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-dialog[open], .guide-dialog[open] #guide-portrait, .guide-dialog[open] .guide-hand,
+  .guide-dialog[open] .guide-message, .workshop.guide-arrival { animation: none; }
+  .guide-option .guide-figure { transition: none; }
+  .guide-option:hover .guide-figure { transform: none; }
+}

@@ -2,3 +2,38 @@
 <img class="workshop-art" src="assets/brand-3d/home-workshop.png" alt="لين ويزن في ورشة التكنولوجيا يكتشفان التروس والإلكترونيات باستخدام جهاز لوحي" width="1536" height="1024">
 <div class="workshop-intro"><h1 id="site-title">رحلة التكنولوجيا</h1><p class="grade">الصف السادس الأساسي</p><div class="gold-rule" aria-hidden="true"></div><p class="tagline">تعلّم كيف تعمل الأشياء من حولك</p><a class="button start-unit" href="#map-title">ابدأ الرحلة <span aria-hidden="true">↓</span></a><div class="audio-placeholder lesson-audio-control"><button type="button" class="lesson-audio-button" data-audio="home-introduction" data-label="استمع إلى المقدّمة" aria-controls="home-introduction" aria-pressed="false"><img class="audio-icon" src="assets/brand-3d/headphones.svg" width="26" height="26" alt=""><span>استمع إلى المقدّمة</span></button><small class="audio-note" aria-live="polite">بصوت لين — اضغط للاستماع.</small><audio id="home-introduction" src="assets/audio/home-introduction.wav" preload="none"></audio></div></div>
 </section>
+<div class="guide-launch" hidden>
+  <button type="button" class="guide-link" id="guide-open">اختَر رفيق الرحلة</button>
+</div>
+<dialog class="guide-dialog" id="guide-picker" aria-labelledby="guide-picker-title">
+  <div class="guide-heading">
+    <p class="guide-kicker">مغامرة في ورشة التكنولوجيا</p>
+    <h2 id="guide-picker-title">مين يرافقك في الرحلة؟</h2>
+  </div>
+  <div class="guide-options">
+    <button type="button" class="guide-option" data-guide="lin">
+      <span class="guide-figure guide-lin" aria-hidden="true"></span><span>لين</span>
+    </button>
+    <button type="button" class="guide-option" data-guide="yazan">
+      <span class="guide-figure guide-yazan" aria-hidden="true"></span><span>يزن</span>
+    </button>
+  </div>
+  <button type="button" class="guide-link" id="guide-skip">ابدأ مباشرة</button>
+</dialog>
+<dialog class="guide-dialog" id="guide-hello" aria-labelledby="guide-hello-title">
+  <div class="guide-greeting">
+    <div class="guide-figure" id="guide-portrait" role="img" aria-label="">
+      <span class="guide-body" aria-hidden="true"></span><span class="guide-hand" aria-hidden="true"></span>
+    </div>
+    <div class="guide-message">
+      <h2 id="guide-hello-title"></h2>
+      <p id="guide-hello-line">يلا نكتشف كيف بتشتغل الأشياء من حولنا!</p>
+      <div class="guide-actions">
+        <button type="button" class="guide-primary" id="guide-enter">ادخل الورشة</button>
+        <button type="button" class="guide-secondary" id="guide-hear">استمع للتحية</button>
+      </div>
+      <p class="guide-audio-status" id="guide-audio-status" role="status"></p>
+      <button type="button" class="guide-link" id="guide-back">اختَر رفيقًا آخر</button>
+    </div>
+  </div>
+</dialog>
