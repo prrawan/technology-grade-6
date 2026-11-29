@@ -13,11 +13,13 @@
 <script type="module" src="assets/experiment.js?v=1cb339f55a5b"></script>
 <script type="application/json" id="course-catalog" data-root="">[{"id": "thinking-technology", "title": "نفكّر بالتكنولوجيا", "href": "units/thinking-technology/index.html", "lessons": [{"title": "عالم من عجلات", "href": "units/thinking-technology/world-of-wheels.html", "key": "technology-grade-6:world-of-wheels-completed:v1"}, {"title": "إلكترونيات في بيتي", "href": "units/thinking-technology/electronics-at-home.html", "key": "technology-grade-6:electronics-at-home-completed:v1"}], "challenge": {"href": "units/thinking-technology/challenge.html", "key": "technology-grade-6:thinking-technology-challenge-completed:v1"}}, {"id": "communications-information", "title": "الاتصالات وتكنولوجيا المعلومات", "href": "units/communications-information/index.html", "lessons": [], "challenge": {"href": null, "key": "technology-grade-6:communications-information-challenge-completed:v1"}}, {"id": "medical-technology", "title": "التكنولوجيا الطبية", "href": "units/medical-technology/index.html", "lessons": [], "challenge": {"href": null, "key": "technology-grade-6:medical-technology-challenge-completed:v1"}}]</script>
 <link rel="stylesheet" href="assets/homepage.css?v=f1d5ab07e43e">
+<link rel="stylesheet" href="assets/home-guide.css?v=bf0a5827c928">
 <link rel="stylesheet" href="assets/course.css?v=98b944743786">
 <link rel="stylesheet" href="assets/brand-3d.css?v=82d34a3f15fb">
 <link rel="stylesheet" href="assets/visual-system.css?v=fd7598773969">
 <link rel="stylesheet" href="assets/certificate-dialog.css?v=aa25e963f474">
 <script type="module" src="assets/home-audio.js?v=9fb8f72006b1"></script>
+<script type="module" src="assets/home-guide.js?v=8f245cd048d6"></script>
 <script type="module" src="assets/course-ui.js?v=716fb52cc38a"></script>
 <script type="module" src="assets/caption-reveal.js?v=815e338bb4c5"></script>
 <script type="module" src="assets/interaction-feedback.js?v=6a97ad063f37"></script>
@@ -33,6 +35,41 @@
 <img class="workshop-art" src="assets/brand-3d/home-workshop.png?v=885cac7f7a7a" alt="لين ويزن في ورشة التكنولوجيا يكتشفان التروس والإلكترونيات باستخدام جهاز لوحي" width="1536" height="1024">
 <div class="workshop-intro"><h1 id="site-title">رحلة التكنولوجيا</h1><p class="grade">الصف السادس الأساسي</p><div class="gold-rule" aria-hidden="true"></div><p class="tagline">تعلّم كيف تعمل الأشياء من حولك</p><a class="button start-unit" href="#map-title">ابدأ الرحلة <span aria-hidden="true">↓</span></a><div class="audio-placeholder lesson-audio-control"><button type="button" class="lesson-audio-button" data-audio="home-introduction" data-label="استمع إلى المقدّمة" aria-controls="home-introduction" aria-pressed="false"><img class="audio-icon" src="assets/brand-3d/headphones.svg?v=64e7fef17f21" width="26" height="26" alt=""><span>استمع إلى المقدّمة</span></button><small class="audio-note" aria-live="polite">بصوت لين — اضغط للاستماع.</small><audio id="home-introduction" src="assets/audio/home-introduction.wav" preload="none"></audio></div></div>
 </section>
+<div class="guide-launch" hidden>
+  <button type="button" class="guide-link" id="guide-open">اختَر رفيق الرحلة</button>
+</div>
+<dialog class="guide-dialog" id="guide-picker" aria-labelledby="guide-picker-title">
+  <div class="guide-heading">
+    <p class="guide-kicker">مغامرة في ورشة التكنولوجيا</p>
+    <h2 id="guide-picker-title">مين يرافقك في الرحلة؟</h2>
+  </div>
+  <div class="guide-options">
+    <button type="button" class="guide-option" data-guide="lin">
+      <span class="guide-figure guide-lin" aria-hidden="true"></span><span>لين</span>
+    </button>
+    <button type="button" class="guide-option" data-guide="yazan">
+      <span class="guide-figure guide-yazan" aria-hidden="true"></span><span>يزن</span>
+    </button>
+  </div>
+  <button type="button" class="guide-link" id="guide-skip">ابدأ مباشرة</button>
+</dialog>
+<dialog class="guide-dialog" id="guide-hello" aria-labelledby="guide-hello-title">
+  <div class="guide-greeting">
+    <div class="guide-figure" id="guide-portrait" role="img" aria-label="">
+      <span class="guide-body" aria-hidden="true"></span><span class="guide-hand" aria-hidden="true"></span>
+    </div>
+    <div class="guide-message">
+      <h2 id="guide-hello-title"></h2>
+      <p id="guide-hello-line">يلا نكتشف كيف بتشتغل الأشياء من حولنا!</p>
+      <div class="guide-actions">
+        <button type="button" class="guide-primary" id="guide-enter">ادخل الورشة</button>
+        <button type="button" class="guide-secondary" id="guide-hear">استمع للتحية</button>
+      </div>
+      <p class="guide-audio-status" id="guide-audio-status" role="status"></p>
+      <button type="button" class="guide-link" id="guide-back">اختَر رفيقًا آخر</button>
+    </div>
+  </div>
+</dialog>
 <section id="book-map" aria-labelledby="map-title"><div class="section-heading"><div><div class="eyebrow">مسارك في هذا الكتاب</div><h2 id="map-title">خريطة الوحدات</h2></div><p>ثلاث وحدات مرتّبة حسب المنهج</p></div><div class="grid"><article class="unit-map-card featured"><div class="unit-map-heading"><span class="brand-icon brand-icon-gear" aria-hidden="true"></span><h3>نفكّر بالتكنولوجيا</h3></div><div class="unit-map-actions"><a class="station-start unit-map-option" href="units/thinking-technology/index.html"><span class="brand-icon brand-icon-book" aria-hidden="true"></span><span>الدروس</span></a><a class="unit-map-option" href="units/thinking-technology/challenge.html"><span class="brand-icon brand-icon-trophy" aria-hidden="true"></span><span>تحدّي الوحدة</span></a></div></article><article class="unit-map-card"><div class="unit-map-heading"><span class="brand-icon brand-icon-signal" aria-hidden="true"></span><h3>الاتصالات وتكنولوجيا المعلومات</h3><span class="badge">قيد الإعداد</span></div><div class="unit-map-actions"><button class="unit-map-option" disabled><span class="brand-icon brand-icon-book" aria-hidden="true"></span><span>الدروس <small>قريبًا</small></span></button><button class="unit-map-option" disabled><span class="brand-icon brand-icon-trophy" aria-hidden="true"></span><span>تحدّي الوحدة <small>قريبًا</small></span></button></div></article><article class="unit-map-card"><div class="unit-map-heading"><span class="brand-icon brand-icon-medical" aria-hidden="true"></span><h3>التكنولوجيا الطبية</h3><span class="badge">قيد الإعداد</span></div><div class="unit-map-actions"><button class="unit-map-option" disabled><span class="brand-icon brand-icon-book" aria-hidden="true"></span><span>الدروس <small>قريبًا</small></span></button><button class="unit-map-option" disabled><span class="brand-icon brand-icon-trophy" aria-hidden="true"></span><span>تحدّي الوحدة <small>قريبًا</small></span></button></div></article></div></section><section class="home-hub" aria-label="مساحات رحلتك"><a class="hub-link portfolio-link" href="portfolio.html"><span class="brand-icon brand-icon-folder" aria-hidden="true"></span><span>ملف إنجازي</span></a><a class="hub-link challenges-link" href="challenges.html"><span class="brand-icon brand-icon-trophy" aria-hidden="true"></span><span>التحدّيات</span></a><a class="hub-link about-link" href="about.html"><span class="brand-icon brand-icon-info" aria-hidden="true"></span><span>عن المشروع</span></a></section>
 <template id="course-certificate-template">
 <dialog class="course-certificate-dialog" aria-labelledby="certificate-dialog-title">
